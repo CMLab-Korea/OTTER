@@ -20,8 +20,11 @@
 <p class="eyebrow"><span></span> PROJECT PAGE <i></i> IMAGE RESTORATION</p>
 <h1 aria-label="OTTER">OTTER<span>.</span></h1>
 <p class="subtitle">One-Step Teacher-Free Image Restoration<br class="desktop"> via Nonparametric Score Distillation</p>
-<div class="authors"><a href="https://oh-gnues-iohc.github.io">Seungho Choi<sup>1</sup></a><span>Sanglim Han<sup>1</sup></span><a href="https://dma.ucla.edu/people/victoria-vesna">Victoria Vesna<sup>2</sup></a><a href="https://cmlab.cau.ac.kr/">Jihyong Oh<sup>1</sup></a></div>
-<div class="affils"><span><sup>1</sup> Chung-Ang University</span><span><sup>2</sup> University of California, Los Angeles</span></div>
+<div class="authors"><a href="https://oh-gnues-iohc.github.io">Seungho Choi<sup>1</sup></a><a href="https://gma.cau.ac.kr">Sanglim Han<sup>1</sup></a><a href="https://dma.ucla.edu/people/victoria-vesna">Victoria Vesna<sup>2</sup></a><a href="https://cmlab-korea.github.io/">Jihyong Oh<sup>1</sup></a></div>
+<div class="affils" aria-label="Author affiliations">
+<a class="affil" href="https://www.cau.ac.kr/"><img src="cau-logo.png" alt="" width="99" height="25"><span><sup>1</sup> Chung-Ang University</span></a>
+<a class="affil" href="https://www.ucla.edu/"><img src="ucla-logo.svg" alt="" width="56" height="27"><span><sup>2</sup> University of California, Los Angeles</span></a>
+</div>
 <div class="cta"><a class="button primary" href="#results">Explore results <span aria-hidden="true">↗</span></a><button class="button pending" type="button" data-pending="Paper">Paper <small>SOON</small></button><button class="button pending" type="button" data-pending="Code">Code <small>SOON</small></button></div>
 </div>
 <figure class="mascot"><img src="otter-mascot.webp" width="650" height="650" alt="A cute otter mascot. Its left half is pixelated and its right half is sharply drawn."><figcaption><span>LOW RESOLUTION</span><span>RESTORED DETAIL</span></figcaption></figure>
@@ -30,22 +33,22 @@
 <section class="wrap intro-wide" aria-label="Before and after preview">
 <div class="lead"><p class="eyebrow">01 / AT A GLANCE</p><h2>Fine detail.<br>One forward pass.</h2><p>OTTER learns to restore fine detail using recurring structures inside each training pair. The training objective uses no teacher model or auxiliary score network.</p><a href="#method">How it works <span aria-hidden="true">↓</span></a></div>
 <figure class="preview"><div class="peek" id="peek">
-<img src="hero-input.webp" alt="Degraded CDD-11 facade with low light, haze and rain" width="512" height="512">
-<img class="peek-right" src="hero-otter.webp" alt="Same facade restored by OTTER" width="512" height="512">
+<img src="hero-input.webp" alt="Degraded CDD-11 facade with low light, haze and rain" width="184" height="184">
+<img class="peek-right" src="hero-otter.webp" alt="Same facade restored by OTTER" width="184" height="184">
 <div class="split-line" aria-hidden="true"><span>↔</span></div><div class="cover-labels"><span>DEGRADED INPUT</span><span>OTTER</span></div>
 <input id="hero-range" type="range" value="50" min="0" max="100" aria-label="Reveal degraded input or OTTER restoration">
-</div><figcaption>CDD-11 · Low light, haze, and rain <span>Drag to compare</span></figcaption></figure>
+</div><figcaption>CDD-11 · Low light, haze, and rain · Detail crop <span>Drag to compare</span></figcaption></figure>
 </section>
 
 <section class="band" id="results"><div class="wrap">
-<p class="eyebrow">02 / QUALITATIVE RESULTS</p><div class="section-head"><h2>Look closer.</h2><p>Switch datasets, select a comparison, and drag the divider across the same region. The reference is available for every example.</p></div>
+<p class="eyebrow">02 / QUALITATIVE RESULTS</p><div class="section-head"><h2>Look closer.</h2><p>Select a result and drag the divider across the same enlarged crop. Every example includes a high-quality reference.</p></div>
 <div class="explorer">
 <div class="tab-list" role="group" aria-label="Restoration task"><button type="button" aria-pressed="true" data-task="sr">Real-world super-resolution</button><button type="button" aria-pressed="false" data-task="rest">All-in-one restoration</button></div>
 <div class="demo-grid">
 <aside class="controls" aria-label="Comparison controls">
 <p class="mini">EXAMPLES</p><div id="case-list" class="case-list"></div>
 <label class="mini space-above" for="compare">LEFT IMAGE</label><select id="compare"></select>
-<div class="mode" role="group" aria-label="Comparison view"><button type="button" aria-pressed="true" data-view="detail">Detail crop</button><button type="button" aria-pressed="false" data-view="full">Full image</button></div>
+<p class="crop-note">All comparisons use matching detail crops.</p>
 </aside>
 <figure class="interactive"><div class="peek" id="lab-peek" aria-busy="true"><div class="view-frame view-left" id="view-left"></div><div class="view-frame view-right peek-right" id="view-right"></div>
 <div class="split-line" aria-hidden="true"><span>↔</span></div>
@@ -54,15 +57,68 @@
 </div>
 <noscript>JavaScript is required for the interactive comparisons.</noscript>
 </div>
+<figure class="paper-figure supp-figure" id="fig-s1"><a href="fig-s1.pdf" aria-label="Open the full-resolution Fig. S1 PDF"><img src="fig-s1.webp" alt="Six complete comparison rows from Fig. S1 on RealSR, DRealSR, DIOR, and chest X-ray imagery" width="1785" height="2068" loading="lazy"></a><figcaption><strong>Fig. S1.</strong> Additional super-resolution comparisons using our U-Net variant on RealSR, DRealSR, DIOR, and chest X-ray imagery. The left column shows the HQ image for spatial context, with red boxes marking the enlarged regions. Red arrows highlight representative artifacts and structural discrepancies in competing results. The rightmost column shows the corresponding HQ crops. <a href="fig-s1.pdf">Open full-resolution PDF ↗</a></figcaption></figure>
 </div></section>
 
 <section class="wrap content" id="method">
 <p class="eyebrow">03 / METHOD</p><div class="section-head"><h2>One pair, more samples.</h2><p>Paired training gives one high-quality target per input. Recurring structures within the target, such as the threads in a weave, give us multiple examples of the same kind of detail.</p></div>
-<div class="steps">
-<article><b>01</b><h3>Find recurring structures</h3><p>Use the high-quality reference to locate related patches within a single aligned training pair.</p></article>
-<article><b>02</b><h3>Compare residuals</h3><p>At those locations, measure reference and predicted latent residuals relative to the degraded input.</p></article>
-<article><b>03</b><h3>Guide detail recovery</h3><p>Estimate a nonparametric drift from the two sets. The drift guides high-frequency detail, while paired reconstruction losses preserve fidelity.</p></article>
+<div class="method-live" id="method-live" data-stage="0">
+<div class="method-tools"><span class="mini">NONPARAMETRIC SCORE DISTILLATION</span><button class="button" type="button" id="method-play" aria-pressed="false">Play animation</button></div>
+<div class="method-tabs" role="group" aria-label="Method steps">
+<button type="button" data-step="0" aria-pressed="true"><b>01</b> Residuals</button>
+<button type="button" data-step="1" aria-pressed="false"><b>02</b> Sample sets</button>
+<button type="button" data-step="2" aria-pressed="false"><b>03</b> Drifting target</button>
+<button type="button" data-step="3" aria-pressed="false"><b>04</b> Fine detail</button>
 </div>
+<div class="method-panels">
+<figure class="schematic">
+<svg viewBox="0 0 580 256" role="img" aria-labelledby="schem-title schem-desc">
+<title id="schem-title">How OTTER obtains score supervision from one training pair</title>
+<desc id="schem-desc">Four schematic views show input-relative latent residuals, ground-truth guided internal sampling, attraction and repulsion guiding a drifting target, and high-frequency regression toward the decoded target.</desc>
+<defs>
+ <pattern id="weave" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><rect width="15" height="15" fill="#d2b890"/><path d="M0 1h15M0 8h15" stroke="#7f7059" stroke-width="2"/><path d="M5 0v15" stroke="#f5dfbc" stroke-width="2.8"/></pattern>
+ <pattern id="soft" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#e4d4ba"/><path d="M0 13l13-13M8 20l12-12" stroke="#a79881" stroke-width="5"/></pattern>
+ <marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="4"><path d="M0 0L8 4L0 8Z" fill="#2a7062"/></marker>
+ <marker id="amber-arrow" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="4"><path d="M0 0L8 4L0 8Z" fill="#b86d36"/></marker>
+</defs>
+<g class="scene scene0">
+ <text class="diag-title" x="290" y="30">Use the same degraded input as the baseline</text>
+ <g transform="translate(30 68)"><rect width="132" height="103" rx="12" fill="#deeee6" stroke="#91b7a8"/><rect x="30" y="14" width="72" height="58" rx="6" fill="url(#weave)"/><text x="66" y="90">HQ latent</text></g>
+ <g transform="translate(224 68)"><rect width="132" height="103" rx="12" fill="#fff4e4" stroke="#d3b186"/><rect x="30" y="14" width="72" height="58" rx="6" fill="url(#soft)"/><text x="66" y="90">LQ latent</text></g>
+ <g transform="translate(418 68)"><rect width="132" height="103" rx="12" fill="#e5ebf4" stroke="#a9bacf"/><rect x="30" y="14" width="72" height="58" rx="6" fill="url(#weave)" opacity=".68"/><text x="66" y="90">Student latent</text></g>
+ <text class="symbol" x="194" y="128">−</text>
+ <path class="flow" d="M224 176 Q196 193 145 198" marker-end="url(#arrow)"/><path class="flow" d="M355 176 Q389 193 435 198" marker-end="url(#arrow)"/>
+ <text x="125" y="222">HQ − LQ</text><text x="462" y="222">Student − LQ</text>
+</g>
+<g class="scene scene1">
+ <text class="diag-title" x="290" y="30">Retrieve in HQ, reuse the same positions</text>
+ <rect x="66" y="59" width="169" height="130" rx="10" fill="url(#weave)"/><rect x="345" y="59" width="169" height="130" rx="10" fill="url(#weave)" opacity=".66"/>
+ <path class="flow" d="M247 124H327" marker-end="url(#arrow)"/>
+ <g class="patches"><rect x="84" y="77" width="27" height="26"/><rect x="145" y="111" width="27" height="26"/><rect x="192" y="149" width="27" height="26"/><rect x="363" y="77" width="27" height="26"/><rect x="424" y="111" width="27" height="26"/><rect x="471" y="149" width="27" height="26"/></g>
+ <text x="151" y="216">HQ residual · attraction</text><text x="430" y="216">Student residual · repulsion</text>
+</g>
+<g class="scene scene2">
+ <text class="diag-title" x="290" y="30">Estimate a drift from the two sets</text>
+ <rect x="43" y="55" width="494" height="157" rx="14" fill="#f1f7f2" stroke="#c8d8cf"/>
+ <g fill="#bb7443"><circle cx="112" cy="107" r="9"/><circle cx="137" cy="139" r="9"/><circle cx="96" cy="155" r="9"/></g>
+ <g fill="#2a886e"><circle cx="453" cy="79" r="8"/><circle cx="474" cy="110" r="8"/><circle cx="421" cy="94" r="8"/></g>
+ <path class="flow" d="M173 135Q209 130 236 125" marker-end="url(#amber-arrow)"/><path class="flow" d="M263 123Q313 109 355 103" marker-end="url(#arrow)"/>
+ <circle cx="251" cy="126" r="12" fill="#fff" stroke="#374943" stroke-width="3"/><circle class="target" cx="372" cy="101" r="12" fill="#206854"/>
+ <text x="108" y="191">Repulsion</text><text x="247" y="168">Query</text><text x="390" y="149">Drifted target</text><text x="468" y="184">Attraction</text>
+</g>
+<g class="scene scene3">
+ <text class="diag-title" x="290" y="30">Match fine detail in decoded image space</text>
+ <rect x="42" y="64" width="124" height="126" rx="12" fill="#e5ebf4" stroke="#9eacc3"/><rect x="66" y="79" width="76" height="66" rx="7" fill="url(#soft)"/>
+ <rect x="228" y="64" width="124" height="126" rx="12" fill="#e4f0e6" stroke="#9bb8a8"/><rect x="252" y="79" width="76" height="66" rx="7" fill="url(#weave)"/>
+ <rect x="414" y="64" width="124" height="126" rx="12" fill="#fdf3e6" stroke="#d3b186"/><path class="signal" d="M431 118q10-30 19 0t19 0t19 0t19 0t15 0"/>
+ <text x="104" y="169">Decoded student</text><text x="290" y="169">Decoded target</text><text x="476" y="169">High-pass loss</text>
+ <path class="flow" d="M178 213H401" marker-end="url(#arrow)"/><text x="290" y="243">Keep paired reconstruction for fidelity</text>
+</g>
+</svg>
+<figcaption>Schematic illustration, not measured latent values.</figcaption>
+</figure>
+<div class="method-copy"><p class="mini" id="method-kicker">STEP 01 / RRS</p><h3 id="method-heading">Subtract the shared input.</h3><p id="method-body">Subtract the low-quality latent from both the high-quality reference and the student prediction. The two residual maps describe what each adds beyond the degraded input.</p></div>
+</div></div>
 <figure class="paper-figure"><a href="method.webp"><img src="method.webp" alt="OTTER method diagram: patch retrieval and latent residuals feed a nonparametric drifting objective and high-pass regression" loading="lazy"></a><figcaption>Nonparametric Score Distillation. In the diffusion variants, training uses one forward pass through the restoration backbone per iteration.</figcaption></figure>
 </section>
 
@@ -73,12 +129,8 @@
 <article><p>ALL-IN-ONE RESTORATION · CDD-11</p><dl><div><dt>Fidelity</dt><dd>4.71<small> / 5</small></dd></div><div><dt>Perceptual quality</dt><dd>4.71<small> / 5</small></dd></div></dl></article>
 </div>
 </div></section>
-<section class="wrap content" id="limitations">
-<p class="eyebrow">05 / LIMITATIONS</p><div class="section-head"><h2>Missing detail can stay ambiguous.</h2><p>When degradation removes evidence of a fine texture, a plausible restoration can differ from the reference. These examples show incorrect texture or missing detail, including in OTTER.</p></div>
-<details class="limits"><summary>See the challenging cases</summary><figure class="paper-figure"><a href="limitations.webp"><img src="limitations.webp" alt="DRealSR and CDD-11 comparisons showing discrepancies from the high-quality references" loading="lazy"></a><figcaption>DRealSR and CDD-11 examples. Red arrows mark visible errors.</figcaption></figure></details>
-</section>
 <section class="band" id="citation"><div class="wrap content">
-<p class="eyebrow">06 / CITATION</p><div class="section-head"><h2>Cite OTTER.</h2><p>Project citation. A paper link will be added when available.</p></div>
+<p class="eyebrow">05 / CITATION</p><div class="section-head"><h2>Cite OTTER.</h2><p>Project citation. A paper link will be added when available.</p></div>
 <div class="cite"><button id="copy-cite" type="button" class="button">Copy BibTeX</button><pre id="bib">@misc{choi2026otter,
   title  = {OTTER: One-Step Teacher-Free Image Restoration
             via Nonparametric Score Distillation},
@@ -89,6 +141,6 @@
 }</pre><span class="mini" id="copy-status" aria-live="polite"></span></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><img src="otter-mascot.webp" alt="" width="34" height="34"> OTTER</a><span> <a href="https://cmlab.cau.ac.kr/">CMLab</a> · <a href="https://github.com/CMLab-Korea/OTTER">Project repository</a></span></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="otter-mascot.webp" alt="" width="34" height="34"> OTTER</a><div class="footer-links"><a href="https://cmlab-korea.github.io/">CMLab</a><a href="https://github.com/CMLab-Korea/OTTER">Project repository</a><img class="pageviews" src="https://visitor-badge.laobi.icu/badge?page_id=cmlab-korea.otter&amp;left_text=Pageviews&amp;right_color=%23164B3B" referrerpolicy="no-referrer" width="102" height="20" alt="OTTER pageviews"></div></div></footer>
 <dialog id="pending-dialog"><h2 id="pending-title">Coming soon</h2><p id="pending-text">This link will be added when it becomes available.</p><form method="dialog"><button class="button primary">Close</button></form></dialog>
 </body></html>

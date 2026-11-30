@@ -12,7 +12,7 @@ function slider(range,stage){
 }
 slider('#hero-range','#peek');slider('#detail-range','#lab-peek');
 const cases=window.OTTER_CASES, cache=new Map(), l=$('#view-left'), r=$('#view-right'), comparison=$('#compare');
-let selected=cases[0],view='detail',token=0;
+let selected=cases[0],token=0;
 function pressed(buttons,attr,value){for(const b of $$(buttons))b.setAttribute('aria-pressed',String(b.dataset[attr]===value))}
 function makeCaseList(task){
  pressed('[data-task]','task',task);
@@ -40,10 +40,6 @@ function load(c){
 }
 function frame(data,model,c){
  let im=new Image();im.src=data[model];im.alt=modelLabel(model)+' · '+c.file;
- if(view==='detail'){
-  const [x,y,x2]=c.box, side=x2-x;
-  im.style.setProperty('--zoom',100*c.px/side+'%');im.style.setProperty('--x',-100*x/side+'%');im.style.setProperty('--y',-100*y/side+'%');
- }
  return im;
 }
 async function paint(){
@@ -54,14 +50,13 @@ async function paint(){
   const imgs=[frame(data,k,c),frame(data,'OTTER',c)];await Promise.all(imgs.map(i=>i.decode()));
   if(request!==token)return;
   l.replaceChildren(imgs[0]);r.replaceChildren(imgs[1]);$('#label-left').textContent=modelLabel(k);
-  $('#scene-name').textContent=c.dataset+' · '+c.file;
+  $('#scene-name').textContent=(c.dataset==='Main paper'?'':c.dataset+' · ')+c.file;
  }catch(error){
   if(request!==token)return;
   l.replaceChildren();r.replaceChildren();$('#scene-name').textContent='Could not load this example. Try selecting it again.';console.error(error);
  }finally{if(request===token)stage.setAttribute('aria-busy','false')}
 }
 for(const b of $$('[data-task]')) b.onclick=()=>{const task=b.dataset.task;if(selected.task===task)return;selected=cases.find(c=>c.task===task);makeCaseList(task);comparison.value='';selectCase(selected)};
-for(const b of $$('[data-view]'))b.onclick=()=>{view=b.dataset.view;pressed('[data-view]','view',view);paint()};
 comparison.onchange=paint;makeCaseList('sr');selectCase(selected);
 for(const b of $$('[data-pending]'))b.onclick=()=>{$('#pending-title').textContent=b.dataset.pending+' coming soon';$('#pending-dialog').showModal()};
 $('#pending-dialog').addEventListener('click',e=>{if(e.target===$('#pending-dialog'))$('#pending-dialog').close()});
@@ -70,3 +65,36 @@ $('#copy-cite').onclick=async()=>{
  try{await navigator.clipboard.writeText(bib.textContent);$('#copy-status').textContent='Copied.'}
  catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents(bib);sel.removeAllRanges();sel.addRange(range);$('#copy-status').textContent='BibTeX selected. Use your copy shortcut.'}
 };
+
+const method=$('#method-live'), methodPlay=$('#method-play');
+const methodSteps=[
+ ['RRS','Subtract the shared input.','Subtract the low-quality latent from both the high-quality reference and the student prediction. The two residual maps describe what each adds beyond the degraded input.'],
+ ['ISS','Find repeats inside the reference.','Find similar local structures in the high-quality residual map. Use those reference patches for attraction and the student residuals at the same positions for repulsion.'],
+ ['HSW','Estimate the drift.','Weight the sample sets to estimate how the query residual should move. The attraction weights depend on the high-quality residuals, rather than on the student’s current errors.'],
+ ['HPR','Train on fine detail.','Decode the drifted target and apply the regression loss to high-pass image components. The paired reconstruction losses keep the result faithful to the reference.']
+];
+let clock=null, step=0;
+function showStep(n){
+ step=n;method.dataset.stage=String(n);
+ pressed('[data-step]','step',String(n));
+ const [short,heading,description]=methodSteps[n];
+ $('#method-kicker').textContent='STEP 0'+(n+1)+' / '+short;
+ $('#method-heading').textContent=heading;$('#method-body').textContent=description;
+}
+function pauseMethod(){
+ if(clock!==null)clearInterval(clock);clock=null;
+ methodPlay.setAttribute('aria-pressed','false');methodPlay.textContent='Play animation';
+}
+function runMethod(){
+ if(clock!==null)return;
+ methodPlay.setAttribute('aria-pressed','true');methodPlay.textContent='Pause animation';
+ clock=setInterval(()=>showStep((step+1)%methodSteps.length),4800);
+}
+methodPlay.onclick=()=>clock===null?runMethod():pauseMethod();
+for(const b of $$('[data-step]'))b.onclick=()=>{pauseMethod();showStep(+b.dataset.step)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+ const once=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;once.disconnect(); if(step===0 && clock===null)runMethod()},{threshold:.55});
+ once.observe(method);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMethod()});
+$('.pageviews').addEventListener('error',e=>{e.currentTarget.hidden=true});
