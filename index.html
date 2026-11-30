@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTTER · One-Step Teacher-Free Image Restoration</title>
+<meta name="description" content="OTTER learns to restore fine image details in one step, using recurring structures from paired data instead of a teacher model.">
+<meta property="og:title" content="OTTER · Project Page"><meta property="og:description" content="One-Step Teacher-Free Image Restoration via Nonparametric Score Distillation">
+<meta property="og:image" content="https://cmlab-korea.github.io/OTTER/otter-mascot.webp">
+<meta name="theme-color" content="#f8f5ed">
+<link rel="icon" type="image/webp" href="otter-mascot.webp"><link rel="stylesheet" href="style.css">
+<script src="examples.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap nav" aria-label="Page sections"><a class="brand" href="#top"><img src="otter-mascot.webp" alt="" width="38" height="38"> OTTER</a><div><a href="#results">Results</a><a href="#method">Method</a><a href="#citation">Citation</a></div></nav></header>
+<main id="main">
+<section id="top" class="mast">
+<div class="wrap hero">
+<div>
+<p class="eyebrow"><span></span> PROJECT PAGE <i></i> IMAGE RESTORATION</p>
+<h1 aria-label="OTTER">OTTER<span>.</span></h1>
+<p class="subtitle">One-Step Teacher-Free Image Restoration<br class="desktop"> via Nonparametric Score Distillation</p>
+<div class="authors"><a href="https://oh-gnues-iohc.github.io">Seungho Choi<sup>1</sup></a><span>Sanglim Han<sup>1</sup></span><a href="https://dma.ucla.edu/people/victoria-vesna">Victoria Vesna<sup>2</sup></a><a href="https://cmlab.cau.ac.kr/">Jihyong Oh<sup>1</sup></a></div>
+<div class="affils"><span><sup>1</sup> Chung-Ang University</span><span><sup>2</sup> University of California, Los Angeles</span></div>
+<div class="cta"><a class="button primary" href="#results">Explore results <span aria-hidden="true">↗</span></a><button class="button pending" type="button" data-pending="Paper">Paper <small>SOON</small></button><button class="button pending" type="button" data-pending="Code">Code <small>SOON</small></button></div>
+</div>
+<figure class="mascot"><img src="otter-mascot.webp" width="650" height="650" alt="A cute otter mascot. Its left half is pixelated and its right half is sharply drawn."><figcaption><span>LOW RESOLUTION</span><span>RESTORED DETAIL</span></figcaption></figure>
+</div>
+</section>
+<section class="wrap intro-wide" aria-label="Before and after preview">
+<div class="lead"><p class="eyebrow">01 / AT A GLANCE</p><h2>Fine detail.<br>One forward pass.</h2><p>OTTER learns to restore fine detail using recurring structures inside each training pair. The training objective uses no teacher model or auxiliary score network.</p><a href="#method">How it works <span aria-hidden="true">↓</span></a></div>
+<figure class="preview"><div class="peek" id="peek">
+<img src="hero-input.webp" alt="Degraded CDD-11 facade with low light, haze and rain" width="512" height="512">
+<img class="peek-right" src="hero-otter.webp" alt="Same facade restored by OTTER" width="512" height="512">
+<div class="split-line" aria-hidden="true"><span>↔</span></div><div class="cover-labels"><span>DEGRADED INPUT</span><span>OTTER</span></div>
+<input id="hero-range" type="range" value="50" min="0" max="100" aria-label="Reveal degraded input or OTTER restoration">
+</div><figcaption>CDD-11 · Low light, haze, and rain <span>Drag to compare</span></figcaption></figure>
+</section>
+
+<section class="band" id="results"><div class="wrap">
+<p class="eyebrow">02 / QUALITATIVE RESULTS</p><div class="section-head"><h2>Look closer.</h2><p>Switch datasets, select a comparison, and drag the divider across the same region. The reference is available for every example.</p></div>
+<div class="explorer">
+<div class="tab-list" role="group" aria-label="Restoration task"><button type="button" aria-pressed="true" data-task="sr">Real-world super-resolution</button><button type="button" aria-pressed="false" data-task="rest">All-in-one restoration</button></div>
+<div class="demo-grid">
+<aside class="controls" aria-label="Comparison controls">
+<p class="mini">EXAMPLES</p><div id="case-list" class="case-list"></div>
+<label class="mini space-above" for="compare">LEFT IMAGE</label><select id="compare"></select>
+<div class="mode" role="group" aria-label="Comparison view"><button type="button" aria-pressed="true" data-view="detail">Detail crop</button><button type="button" aria-pressed="false" data-view="full">Full image</button></div>
+</aside>
+<figure class="interactive"><div class="peek" id="lab-peek" aria-busy="true"><div class="view-frame view-left" id="view-left"></div><div class="view-frame view-right peek-right" id="view-right"></div>
+<div class="split-line" aria-hidden="true"><span>↔</span></div>
+<div class="cover-labels"><span id="label-left">PiSA-SR</span><span>OTTER</span></div><input type="range" id="detail-range" value="50" min="0" max="100" aria-label="Reveal the left comparison or OTTER"></div>
+<figcaption><span id="scene-name" aria-live="polite">Loading the comparison…</span><span id="scene-info">Drag or use the arrow keys</span></figcaption></figure>
+</div>
+<noscript>JavaScript is required for the interactive comparisons.</noscript>
+</div>
+</div></section>
+
+<section class="wrap content" id="method">
+<p class="eyebrow">03 / METHOD</p><div class="section-head"><h2>One pair, more samples.</h2><p>Paired training gives one high-quality target per input. Recurring structures within the target, such as the threads in a weave, give us multiple examples of the same kind of detail.</p></div>
+<div class="steps">
+<article><b>01</b><h3>Find recurring structures</h3><p>Use the high-quality reference to locate related patches within a single aligned training pair.</p></article>
+<article><b>02</b><h3>Compare residuals</h3><p>At those locations, measure reference and predicted latent residuals relative to the degraded input.</p></article>
+<article><b>03</b><h3>Guide detail recovery</h3><p>Estimate a nonparametric drift from the two sets. The drift guides high-frequency detail, while paired reconstruction losses preserve fidelity.</p></article>
+</div>
+<figure class="paper-figure"><a href="method.webp"><img src="method.webp" alt="OTTER method diagram: patch retrieval and latent residuals feed a nonparametric drifting objective and high-pass regression" loading="lazy"></a><figcaption>Nonparametric Score Distillation. In the diffusion variants, training uses one forward pass through the restoration backbone per iteration.</figcaption></figure>
+</section>
+
+<section class="band" id="evaluation"><div class="wrap content">
+<p class="eyebrow">04 / HUMAN EVALUATION</p><div class="section-head"><h2>Fidelity and visual quality.</h2><p>33 volunteers rated 40 selected examples, 20 per task, on five-point scales. OTTER received the highest mean rating among the methods compared on both criteria and tasks.</p></div>
+<div class="score-grid">
+<article><p>REAL-WORLD SUPER-RESOLUTION</p><dl><div><dt>Fidelity</dt><dd>4.04<small> / 5</small></dd></div><div><dt>Perceptual quality</dt><dd>4.06<small> / 5</small></dd></div></dl></article>
+<article><p>ALL-IN-ONE RESTORATION · CDD-11</p><dl><div><dt>Fidelity</dt><dd>4.71<small> / 5</small></dd></div><div><dt>Perceptual quality</dt><dd>4.71<small> / 5</small></dd></div></dl></article>
+</div>
+</div></section>
+<section class="wrap content" id="limitations">
+<p class="eyebrow">05 / LIMITATIONS</p><div class="section-head"><h2>Missing detail can stay ambiguous.</h2><p>When degradation removes evidence of a fine texture, a plausible restoration can differ from the reference. These examples show incorrect texture or missing detail, including in OTTER.</p></div>
+<details class="limits"><summary>See the challenging cases</summary><figure class="paper-figure"><a href="limitations.webp"><img src="limitations.webp" alt="DRealSR and CDD-11 comparisons showing discrepancies from the high-quality references" loading="lazy"></a><figcaption>DRealSR and CDD-11 examples. Red arrows mark visible errors.</figcaption></figure></details>
+</section>
+<section class="band" id="citation"><div class="wrap content">
+<p class="eyebrow">06 / CITATION</p><div class="section-head"><h2>Cite OTTER.</h2><p>Project citation. A paper link will be added when available.</p></div>
+<div class="cite"><button id="copy-cite" type="button" class="button">Copy BibTeX</button><pre id="bib">@misc{choi2026otter,
+  title  = {OTTER: One-Step Teacher-Free Image Restoration
+            via Nonparametric Score Distillation},
+  author = {Choi, Seungho and Han, Sanglim and Vesna, Victoria
+            and Oh, Jihyong},
+  year   = {2026},
+  url    = {https://cmlab-korea.github.io/OTTER/}
+}</pre><span class="mini" id="copy-status" aria-live="polite"></span></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="otter-mascot.webp" alt="" width="34" height="34"> OTTER</a><span> <a href="https://cmlab.cau.ac.kr/">CMLab</a> · <a href="https://github.com/CMLab-Korea/OTTER">Project repository</a></span></div></footer>
+<dialog id="pending-dialog"><h2 id="pending-title">Coming soon</h2><p id="pending-text">This link will be added when it becomes available.</p><form method="dialog"><button class="button primary">Close</button></form></dialog>
+</body></html>
